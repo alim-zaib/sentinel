@@ -1,36 +1,103 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sentinel
+
+AI-powered investment research assistant for long-term investors.
+
+Sentinel monitors your watchlist, delivers daily AI briefings, runs deep stock analysis, and scores news for relevance — so you can focus on what actually matters for your portfolio.
+
+## Features
+
+- **Watchlist** — Track stocks and ETFs with price targets, tags, and real-time quotes. Table and card views with inline editing.
+- **Daily Briefing** — AI-generated morning summary covering market moves, watchlist highlights, and upcoming events. Cached once per day.
+- **AI Stock Analysis** — Deep fundamental analysis with current situation, long-term thesis, valuation check, what to watch, and a clear verdict. Powered by Claude or GPT-4o with real market data.
+- **Ask Anything** — Ask freeform questions about any stock and get streaming AI answers grounded in current data.
+- **Compare Tool** — Select 2-3 stocks for side-by-side AI comparison with metrics tables, analysis, and a recommendation.
+- **Smart News** — Aggregated news for your watchlist stocks, scored 1-5 for relevance by AI. Filter by ticker or importance level.
+- **Command Palette** — `Cmd+K` to search any stock or ETF instantly.
+- **Choose Your LLM** — Use Anthropic (Claude Sonnet) or OpenAI (GPT-4o). Switch anytime from Settings.
+
+## Tech Stack
+
+- **Framework:** Next.js 16 (App Router, TypeScript)
+- **Database:** PostgreSQL (Neon) + Prisma ORM
+- **Auth:** NextAuth.js v5 (credentials, JWT sessions)
+- **AI:** Anthropic Claude API or OpenAI API (user's choice)
+- **UI:** Tailwind CSS + shadcn/ui (dark theme)
+- **Data:** yahoo-finance2 (quotes/fundamentals), Finnhub (news/calendar)
+- **Charts:** Lightweight Charts (TradingView)
+- **State:** TanStack Query
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+
+- pnpm
+- PostgreSQL database (or a [Neon](https://neon.tech) account)
+- Finnhub API key (free at [finnhub.io](https://finnhub.io)) for news data
+
+### Setup
+
+1. Clone the repo and install dependencies:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <your-repo-url>
+cd sentinel
+pnpm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Create a `.env` file:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```env
+DATABASE_URL="postgresql://..."
+NEXTAUTH_URL="http://localhost:3000"
+NEXTAUTH_SECRET="your-secret-here"
+ENCRYPTION_KEY="your-64-char-hex-key"  # Generate: openssl rand -hex 32
+FINNHUB_API_KEY="your-finnhub-key"     # Get free at https://finnhub.io
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+3. Set up the database:
 
-## Learn More
+```bash
+pnpm prisma db push
+pnpm prisma generate
+```
 
-To learn more about Next.js, take a look at the following resources:
+4. Start the dev server:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+pnpm dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Open [http://localhost:3000](http://localhost:3000) — create an account, add your API key in Settings, and start building your watchlist.
 
-## Deploy on Vercel
+## API Key Security
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Sentinel uses a **bring-your-own-key** model for AI features. Your API key is:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Encrypted at rest** using AES-256-GCM before being stored in the database
+- **Never logged** or exposed in client-side code
+- **Never sent to any third party** — keys are only used server-side to call the AI provider you chose (Anthropic or OpenAI) on your behalf
+- **Decrypted only in-memory** at the moment a request is made, then discarded
+- **Removable at any time** from the Settings page
+
+The server has no access to your key outside of processing your requests. Sentinel does not store, share, or use your key for any purpose other than making the API calls you explicitly trigger.
+
+The encryption key (`ENCRYPTION_KEY`) is a server-side secret that never leaves the backend. Without it, the stored keys are unreadable.
+
+## Project Structure
+
+```
+src/
+├── app/           → Pages + API routes (App Router)
+│   ├── (auth)/    → Login, Register
+│   ├── (app)/     → Dashboard, Watchlist, Stock, Compare, News, Settings
+│   └── api/       → REST endpoints
+├── components/    → React components by feature
+├── hooks/         → TanStack Query hooks
+├── lib/           → Services (AI, market data, news), prompts, validations
+└── types/         → TypeScript definitions
+```
+
+## Disclaimer
+
+All AI-generated analysis is for informational and educational purposes only. Not financial advice. Always do your own research before making investment decisions.
