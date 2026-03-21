@@ -4,16 +4,46 @@ AI-powered investment research assistant for long-term investors.
 
 Sentinel monitors your watchlist, delivers daily AI briefings, runs deep stock analysis, and scores news for relevance — so you can focus on what actually matters for your portfolio.
 
+![Dashboard](docs/screenshots/dashboard.png)
+
 ## Features
 
-- **Watchlist** — Track stocks and ETFs with price targets, tags, and real-time quotes. Table and card views with inline editing.
-- **Daily Briefing** — AI-generated morning summary covering market moves, watchlist highlights, and upcoming events. Cached once per day.
-- **AI Stock Analysis** — Deep fundamental analysis with current situation, long-term thesis, valuation check, what to watch, and a clear verdict. Powered by Claude or GPT-4o with real market data.
-- **Ask Anything** — Ask freeform questions about any stock and get streaming AI answers grounded in current data.
-- **Compare Tool** — Select 2-3 stocks for side-by-side AI comparison with metrics tables, analysis, and a recommendation.
-- **Smart News** — Aggregated news for your watchlist stocks, scored 1-5 for relevance by AI. Filter by ticker or importance level.
-- **Command Palette** — `Cmd+K` to search any stock or ETF instantly.
-- **Choose Your LLM** — Use Anthropic (Claude Sonnet) or OpenAI (GPT-4o). Switch anytime from Settings.
+### Daily Briefing
+AI-generated morning summary covering market moves, watchlist highlights, and upcoming events. Cached once per day so it's instant after the first load.
+
+![Daily Briefing](docs/screenshots/briefing.png)
+
+### Watchlist
+Track stocks and ETFs with price targets, tags, and real-time quotes. Table and card views with inline editing.
+
+![Watchlist](docs/screenshots/watchlist.png)
+
+### AI Stock Analysis
+Deep fundamental analysis with current situation, long-term thesis, valuation check, what to watch, and a clear verdict. Powered by Claude or GPT-4o with real market data.
+
+![Stock Analysis](docs/screenshots/analysis.png)
+![Stock Analysis](docs/screenshots/analysis2.png)
+
+### Ask Anything
+Ask freeform questions about any stock and get streaming AI answers grounded in current data.
+
+![Ask Anything](docs/screenshots/ask.png)
+
+### Compare Tool
+Select 2-3 stocks for side-by-side AI comparison with metrics tables, analysis, and a recommendation.
+
+![Compare](docs/screenshots/compare.png)
+![Compare](docs/screenshots/compare2.png)
+
+### Smart News
+Aggregated news for your watchlist stocks, scored 1-5 for relevance by AI. Filter by ticker or importance level.
+
+![News Feed](docs/screenshots/news.png)
+
+### Settings & LLM Choice
+Use Anthropic (Claude Sonnet) or OpenAI (GPT-4o) — switch anytime. Your API key is encrypted at rest and never leaves the server.
+
+![Settings](docs/screenshots/settings.png)
 
 ## Tech Stack
 
